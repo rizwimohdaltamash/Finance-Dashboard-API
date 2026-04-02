@@ -33,17 +33,14 @@ const CategoryChart = ({ data }) => {
       <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
         <FaChartPie className="text-blue-600" /> Category Breakdown
       </h3>
-      <ResponsiveContainer width="100%" height={320}>
+      <ResponsiveContainer width="100%" height={300}>
         <PieChart>
           <Pie
             data={chartData}
             cx="50%"
             cy="50%"
             labelLine={false}
-            label={({ name, value }) =>
-              `${name}: ₹${value.toLocaleString("en-IN")}`
-            }
-            outerRadius={95}
+            outerRadius={90}
             paddingAngle={2}
             fill="#8884d8"
             dataKey="value"

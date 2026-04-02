@@ -179,42 +179,44 @@ const Users = () => {
                             </span>
                           </td>
                           <td className="px-2 sm:px-6 py-3 sm:py-4">
-                            <div className="flex items-center justify-center gap-2 whitespace-nowrap">
+                            <div className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
                               <button
                                 type="button"
                                 onClick={() => handleViewUserDashboard(user)}
-                                className="bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1 rounded text-xs sm:text-sm transition"
+                                className="bg-emerald-600 hover:bg-emerald-700 text-white px-2 sm:px-3 py-1 rounded text-xs sm:text-sm transition w-full sm:w-auto"
                                 title="View this user's dashboard"
                               >
-                                Dashboard
+                                <span className="hidden sm:inline">Dashboard</span>
+                                <span className="sm:hidden">📊</span>
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleViewUserTransactions(user)}
-                                className="bg-indigo-600 hover:bg-indigo-700 text-white px-2 sm:px-3 py-1 rounded text-xs sm:text-sm transition"
+                                className="bg-indigo-600 hover:bg-indigo-700 text-white px-2 sm:px-3 py-1 rounded text-xs sm:text-sm transition w-full sm:w-auto"
                                 title="View this user's transactions"
                               >
-                                Transactions
+                                <span className="hidden sm:inline">Txns</span>
+                                <span className="sm:hidden">💳</span>
                               </button>
                             </div>
                           </td>
                           <td className="px-2 sm:px-6 py-3 sm:py-4">
-                            <div className="flex items-center justify-center gap-2 whitespace-nowrap">
+                            <div className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
                             <button
                               type="button"
                               onClick={() => handleEditClick(user)}
-                              className="bg-blue-500 hover:bg-blue-600 text-white px-2 sm:px-3 py-1 rounded text-xs sm:text-sm transition inline-flex items-center gap-1"
+                              className="bg-blue-500 hover:bg-blue-600 text-white px-2 sm:px-3 py-1 rounded text-xs sm:text-sm transition inline-flex items-center justify-center gap-1 w-full sm:w-auto"
                               title="Edit User"
                             >
-                              <FaPencil /> Edit
+                              <FaPencil /><span className="hidden sm:inline">Edit</span>
                             </button>
                             <button
                               type="button"
                               onClick={() => setDeleteConfirm(user._id)}
-                              className="bg-slate-600 hover:bg-slate-700 text-white px-2 sm:px-3 py-1 rounded text-xs sm:text-sm transition inline-flex items-center gap-1"
+                              className="bg-slate-600 hover:bg-slate-700 text-white px-2 sm:px-3 py-1 rounded text-xs sm:text-sm transition inline-flex items-center justify-center gap-1 w-full sm:w-auto"
                               title="Delete User"
                             >
-                              <FaTrash /> Delete
+                              <FaTrash /><span className="hidden sm:inline">Delete</span>
                             </button>
                             </div>
                           </td>

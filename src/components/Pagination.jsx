@@ -28,32 +28,32 @@ const Pagination = ({ page, limit, total, onPageChange }) => {
   }
 
   return (
-    <div className="flex items-center justify-between mt-8">
-      <p className="text-gray-600">
+    <div className="flex flex-col sm:flex-row items-center gap-3 sm:justify-between mt-8">
+      <p className="text-gray-600 text-sm sm:text-base text-center sm:text-left">
         Showing <span className="font-semibold">{(page - 1) * limit + 1}</span>{" "}
         to <span className="font-semibold">{Math.min(page * limit, total)}</span>{" "}
         of <span className="font-semibold">{total}</span> results
       </p>
 
-      <div className="flex gap-2">
+      <div className="flex flex-wrap justify-center gap-1 sm:gap-2">
         <button
           onClick={() => onPageChange(page - 1)}
           disabled={page === 1}
-          className="px-3 py-2 bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed rounded hover:bg-gray-300"
+          className="px-2 sm:px-3 py-1.5 sm:py-2 text-sm bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed rounded hover:bg-gray-300"
         >
-          ← Previous
+          ← Prev
         </button>
 
         {pages.map((p, idx) =>
           p === "..." ? (
-            <span key={idx} className="px-3 py-2">
+            <span key={idx} className="px-2 sm:px-3 py-1.5 sm:py-2 text-sm">
               {p}
             </span>
           ) : (
             <button
               key={idx}
               onClick={() => onPageChange(p)}
-              className={`px-3 py-2 rounded transition-colors ${
+              className={`px-2 sm:px-3 py-1.5 sm:py-2 text-sm rounded transition-colors ${
                 p === page
                   ? "bg-blue-600 text-white"
                   : "bg-gray-200 hover:bg-gray-300"
@@ -67,7 +67,7 @@ const Pagination = ({ page, limit, total, onPageChange }) => {
         <button
           onClick={() => onPageChange(page + 1)}
           disabled={page === totalPages}
-          className="px-3 py-2 bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed rounded hover:bg-gray-300"
+          className="px-2 sm:px-3 py-1.5 sm:py-2 text-sm bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed rounded hover:bg-gray-300"
         >
           Next →
         </button>

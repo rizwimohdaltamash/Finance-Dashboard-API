@@ -146,12 +146,12 @@ const Dashboard = () => {
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-gradient-to-r from-slate-50 to-blue-50">
+                  <thead className="bg-gradient-to-r from-slate-50 to-blue-50">
                   <tr>
-                    <th className="px-6 py-3 text-left text-slate-700 font-semibold uppercase tracking-wide text-sm">Category</th>
-                    <th className="px-6 py-3 text-left text-slate-700 font-semibold uppercase tracking-wide text-sm">Type</th>
-                    <th className="px-6 py-3 text-left text-slate-700 font-semibold uppercase tracking-wide text-sm">Amount</th>
-                    <th className="px-6 py-3 text-left text-slate-700 font-semibold uppercase tracking-wide text-sm">Date</th>
+                    <th className="px-3 sm:px-6 py-3 text-left text-slate-700 font-semibold uppercase tracking-wide text-xs sm:text-sm">Category</th>
+                    <th className="px-3 sm:px-6 py-3 text-left text-slate-700 font-semibold uppercase tracking-wide text-xs sm:text-sm">Type</th>
+                    <th className="px-3 sm:px-6 py-3 text-left text-slate-700 font-semibold uppercase tracking-wide text-xs sm:text-sm">Amount</th>
+                    <th className="hidden sm:table-cell px-3 sm:px-6 py-3 text-left text-slate-700 font-semibold uppercase tracking-wide text-xs sm:text-sm">Date</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -162,10 +162,10 @@ const Dashboard = () => {
                   ) : (
                     recentTransactions.map((trans) => (
                       <tr key={trans._id} className="border-t hover:bg-gray-50">
-                        <td className="px-6 py-4 capitalize font-semibold">{trans.category}</td>
-                        <td className="px-6 py-4">
+                        <td className="px-3 sm:px-6 py-3 sm:py-4 capitalize font-semibold text-sm sm:text-base truncate max-w-[100px] sm:max-w-none">{trans.category}</td>
+                        <td className="px-3 sm:px-6 py-3 sm:py-4">
                           <span
-                            className={`px-3 py-1 rounded-full text-sm font-semibold ${
+                            className={`px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-semibold ${
                               trans.type === "income" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
                             }`}
                           >
@@ -173,13 +173,13 @@ const Dashboard = () => {
                           </span>
                         </td>
                         <td
-                          className={`px-6 py-4 font-bold text-lg ${
+                          className={`px-3 sm:px-6 py-3 sm:py-4 font-bold text-sm sm:text-lg ${
                             trans.type === "income" ? "text-green-600" : "text-red-600"
                           }`}
                         >
                           {trans.type === "income" ? "+" : "-"}₹{trans.amount.toLocaleString("en-IN")}
                         </td>
-                        <td className="px-6 py-4 text-gray-600">{new Date(trans.date).toLocaleDateString("en-IN")}</td>
+                        <td className="hidden sm:table-cell px-3 sm:px-6 py-3 sm:py-4 text-gray-600 text-sm">{new Date(trans.date).toLocaleDateString("en-IN")}</td>
                       </tr>
                     ))
                   )}

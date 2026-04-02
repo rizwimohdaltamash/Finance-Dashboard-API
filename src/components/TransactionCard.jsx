@@ -7,17 +7,17 @@ const TransactionCard = ({ transaction, onEdit, onDelete }) => {
     <div className="bg-white p-4 rounded-lg shadow hover:shadow-lg transition-all border-l-4 border-blue-500">
       <div className="flex justify-between items-start">
         <div>
-          <h3 className="font-semibold text-lg capitalize text-slate-900">
+          <h3 className="font-semibold text-base sm:text-lg capitalize text-slate-900 truncate">
             {transaction.category}
           </h3>
-          {transaction.note && <p className="text-gray-600 text-sm">{transaction.note}</p>}
+          {transaction.note && <p className="text-gray-600 text-sm line-clamp-2">{transaction.note}</p>}
           <p className="text-gray-500 text-xs mt-2">
             {new Date(transaction.date).toLocaleDateString()}
           </p>
         </div>
 
         <div
-          className={`text-2xl font-bold ${
+          className={`text-xl sm:text-2xl font-bold flex-shrink-0 ${
             isIncome ? "text-green-500" : "text-red-500"
           }`}
         >
